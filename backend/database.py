@@ -4,7 +4,6 @@ import sqlite3
 import pandas as pd
 
 db_name = "bioinformatics.db"
-#maybe have to do "database/genes.json"
 json_name = "database/genes.json"
 
 #Creates the database and table if they don't exist.

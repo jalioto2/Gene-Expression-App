@@ -10,7 +10,7 @@ database.seed_data()
 
 @app.route('/api/genes', methods=['GET'])
 def fetch_genes():
-    # Check if the user provided a 'min_expression' in the URL
+    # Check if the user provided a min_expression in the URL
     min_expr = request.args.get('min_expression', type=float)
     condition = request.args.get('condition', type=str)
 
