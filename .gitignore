@@ -1,20 +1,28 @@
-# Python
+# Python / Backend
+
 venv/
 __pycache__/
 *.pyc
+*.pyo
 
 # Database
 *.db
 
-# Node / React
+# Node / React Frontend
 node_modules/
-builh
+dist/
+build/
+
+# Logs
+*.log
 
 # Environment variables
 .env
 
-# Mac system files
+# OS / Editor junk
 .DS_Store
-
-# VS Code
 .vscode/
+.idea/
+
+# Misc
+coverage/
