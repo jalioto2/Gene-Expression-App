@@ -1,0 +1,8 @@
+
+[
+  {"gene": "BRCA1", "expression": 5.2, "condition": "cancer"},
+  {"gene": "TP53", "expression": 8.1, "condition": "cancer"},
+  {"gene": "EGFR", "expression": 3.4, "condition": "normal"},
+  {"gene": "MYC", "expression": 7.5, "condition": "cancer"},
+  {"gene": "GAPDH", "expression": 2.1, "condition": "normal"}
+]
