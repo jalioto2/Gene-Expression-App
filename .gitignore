@@ -28,12 +28,12 @@ coverage/
 
 #Random files in frontend
 .gitignore
-aslant.config.js
-index.html
-package-lock.json
-package.json
-README.md
-vote.config.js
+frontend/eslint.config.js
+frontend/index.html
+frontend/package-lock.json
+frontend/package.json
+frontend/README.md
+frontend/vote.config.js
 frontend/public/favicon.svg
 frontend/public/icons.svg
 
