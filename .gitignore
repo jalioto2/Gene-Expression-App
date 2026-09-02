@@ -1,5 +1,4 @@
 # Python / Backend
-
 venv/
 __pycache__/
 *.pyc
@@ -26,3 +25,19 @@ build/
 
 # Misc
 coverage/
+
+#Random files in frontend
+.gitignore
+aslant.config.js
+index.html
+package-lock.json
+package.json
+README.md
+vote.config.js
+frontend/public/favicon.svg
+frontend/public/icons.svg
+
+# Frontend Assets
+frontend/src/assets/hero.png
+frontend/src/assets/react.svg
+frontend/src/assets/vote.svg
