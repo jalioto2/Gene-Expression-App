@@ -1,10 +1,25 @@
+/* Reset page background to match the app and fill the screen */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f9f9f9;
+  display: block;
+}
+
 .App {
-  font-family: "Arial", sans-serif;
+  font-family: "Garamond", serif;
   padding: 20px;
   max-width: 900px;
   margin: 0 auto;
   background-color: #f9f9f9;
-  color: #333;
+  color: #b65fcf;
+}
+
+.App h1 {
+  color: #b65fcf;
+  text-align: center;
 }
 
 .stats-banner {
@@ -15,6 +30,68 @@
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   font-weight: 600;
   text-align: center;
+}
+
+.filter-section {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center; /* Prevents the select box from stretching vertically */
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Remove the dark box styling from the form wrapper */
+.search {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+.filter-section label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filter-section select {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  font-size: 14px;
+  width: auto;
+  cursor: pointer;
+}
+
+.filter-section select:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+/* Centers the Recharts wrapper */
+.recharts-wrapper {
+  margin: 0 auto;
 }
 
 table {
@@ -46,22 +123,6 @@ tr:hover {
   background-color: #f1f1f1;
 }
 
-input {
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  width: 100%;
-  max-width: 300px;
-  margin-bottom: 20px;
-  font-size: 14px;
-}
-
-input:focus {
-  outline: none;
-  border-color: #1976d2;
-  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
-}
-
 button {
   padding: 10px 20px;
   border-radius: 6px;
@@ -87,7 +148,8 @@ button:active {
     padding: 15px;
   }
 
-  input {
-    max-width: 100%;
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

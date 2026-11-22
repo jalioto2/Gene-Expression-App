@@ -1,5 +1,5 @@
 import json
-from sqlalchemy import create_engine, Table, Column, MetaData, Integer, String, Float, JSON, insert
+from sqlalchemy import create_engine, Table, Column, MetaData, String, Float, insert
 
 #im aware that I have a different function in database.py called seed_data, which has the same function but wanted to explore SQL more
 def insert_genes_to_sql(json_data_string, db_url):

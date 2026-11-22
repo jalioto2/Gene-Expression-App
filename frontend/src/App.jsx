@@ -3,12 +3,19 @@ import './App.css';
 import {
 BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid
 } from 'recharts';
+//Potench use npm? to collect user data?
 
 function App() {
   const [genes, setGenes] = useState([]);
-  const [minExpression, setMinExpression] = useState(0);
-  const [debouncedMinExpression, setDebouncedMinExpression] = useState(0); // The "Buffer"
-  const [condition, setCondition] = useState("");
+  const [minExpression, setMinExpression] = useState(() => {
+  return localStorage.getItem('minExpression') || '';
+});
+  const [debouncedMinExpression, setDebouncedMinExpression] = useState(() => {
+  return localStorage.getItem('minExpression') || '';
+});
+  const [condition, setCondition] = useState(() => {
+  return localStorage.getItem('condition') || '';
+});
   const [stats, setStats] = useState({ avg_expression: 0, top_gene: "" });
   const [topGene, setTopGene] = useState({});
 
@@ -28,9 +35,21 @@ function App() {
   }, [debouncedMinExpression, condition]);
 
 
+  //Local storage
+  useEffect(() => {
+  localStorage.setItem('minExpression', minExpression);
+}, [minExpression]);
+
+useEffect(() => {
+  localStorage.setItem('condition', condition);
+}, [condition]);
+
   const fetchData = async () => {
     try {
-      const url = `http://127.0.0.1:5000/api/genes?min_expression=${debouncedMinExpression}&condition=${condition}`;
+
+      const cleanMinExpr = debouncedMinExpression === '' ? 0 : Number(debouncedMinExpression) || 0;
+
+      const url = `http://127.0.0.1:5000/api/genes?min_expression=${cleanMinExpr}&condition=${condition}`;
       const geneRes = await fetch(url);
       const geneData = await geneRes.json();
       setGenes(geneData);
@@ -48,6 +67,10 @@ function App() {
     }
   };
 
+  const handleSet = (e) => {
+    e.preventDefault()
+  }
+
   return (
     <div className="App">
       <h1>🧬 Gene Expression Dashboard</h1>
@@ -58,12 +81,14 @@ function App() {
       </div>
 
       <div className="filter-section">
-        <label>Filter by Minimum Expression: </label>
+        <form onSubmit={handleSet} className="search">
         <input 
-          type="number" 
+          type="text" 
+          placeholder="Set minimum expression"
           value={minExpression} 
-          onChange={(e) => setMinExpression(Number(e.target.value))} 
+          onChange={(e) => setMinExpression(e.target.value)}
         />
+        </form>
 
         <label> Condition: </label>
         <select onChange={(e) => setCondition(e.target.value)}>
@@ -73,7 +98,8 @@ function App() {
         </select>
       </div>
 
-      <BarChart width={600} height={300} data={genes}>
+
+      <BarChart width={700} height={300} data={genes}>
         <CartesianGrid strokeDasharray="3 3"/>
         <XAxis dataKey= "gene_name" />
         <YAxis />
